@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaShop – Trending Products</title>
+  <meta name="description" content="Discover trending products from your favourite Instagram sellers. Shop clothing, accessories, beauty and home decor with easy UPI payments.">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="logo">Insta<span>Shop</span></a>
+    <div class="search-bar" id="desktop-search">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Search products, brands…" autocomplete="off">
+    </div>
+    <div class="nav-actions">
+      <div class="nav-icon-btn" title="Search" onclick="toggleMobileSearch()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <a href="/cart" class="nav-icon-btn" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge badge" id="cart-count">0</span>
+      </a>
+      <div id="nav-auth-zone" style="position:relative;">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-orb hero-bg-orb-1"></div>
+  <div class="hero-bg-orb hero-bg-orb-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Made for Instagram Sellers
+      </div>
+      <h1>Shop the <span class="gradient">Trendiest</span><br>Finds Online</h1>
+      <p>Discover exclusive products from your favourite Instagram sellers — delivered right to your door.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="document.querySelector('.products-section').scrollIntoView({behavior:'smooth'})">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Shop Now
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="location.href='/login'">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Create Account
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories-bar">
+  <div class="container">
+    <div class="categories-scroll" id="categories-list">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="container">
+    <div class="toolbar">
+      <h2 class="section-title">All <span>Products</span></h2>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <select class="sort-select" id="sort-select">
+          <option value="newest">Newest First</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="discount">Best Discount</option>
+        </select>
+      </div>
+    </div>
+    <p class="results-count" id="results-count"></p>
+    <div class="product-grid" id="product-grid">
+      <!-- Skeleton loaders -->
+      <div class="product-card"><div class="skeleton" style="aspect-ratio:4/3;border-radius:0;"></div><div style="padding:16px;"><div class="skeleton" style="height:12px;width:60%;border-radius:4px;margin-bottom:8px;"></div><div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:10px;"></div><div class="skeleton" style="height:20px;width:40%;border-radius:4px;"></div></div></div>
+      <div class="product-card"><div class="skeleton" style="aspect-ratio:4/3;border-radius:0;"></div><div style="padding:16px;"><div class="skeleton" style="height:12px;width:60%;border-radius:4px;margin-bottom:8px;"></div><div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:10px;"></div><div class="skeleton" style="height:20px;width:40%;border-radius:4px;"></div></div></div>
+      <div class="product-card"><div class="skeleton" style="aspect-ratio:4/3;border-radius:0;"></div><div style="padding:16px;"><div class="skeleton" style="height:12px;width:60%;border-radius:4px;margin-bottom:8px;"></div><div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:10px;"></div><div class="skeleton" style="height:20px;width:40%;border-radius:4px;"></div></div></div>
+      <div class="product-card"><div class="skeleton" style="aspect-ratio:4/3;border-radius:0;"></div><div style="padding:16px;"><div class="skeleton" style="height:12px;width:60%;border-radius:4px;margin-bottom:8px;"></div><div class="skeleton" style="height:16px;border-radius:4px;margin-bottom:10px;"></div><div class="skeleton" style="height:20px;width:40%;border-radius:4px;"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Insta<span>Shop</span></div>
+        <p>Your one-stop store for the trendiest finds from Instagram's top sellers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Clothing</a><a href="#">Accessories</a><a href="#">Beauty</a><a href="#">Home & Decor</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="/login">Login</a><a href="/login">Register</a><a href="/orders">My Orders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Track Order</a><a href="#">Returns</a><a href="#">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 InstaShop. All rights reserved.</p>
+      <div class="payment-icons">
+        <span class="payment-icon">UPI</span>
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">MC</span>
+        <span class="payment-icon">COD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

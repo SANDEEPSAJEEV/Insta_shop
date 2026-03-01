@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders · InstaShop</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .orders-page {
+            padding: 40px 0;
+        }
+
+        .order-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .order-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .order-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .order-items-row {
+            padding: 16px 22px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .order-item-thumb {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .order-item-thumb img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .order-item-thumb span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            max-width: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .order-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-total {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container" style="justify-content:space-between;">
+            <a href="/" class="logo">Insta<span>Shop</span></a>
+            <div class="nav-actions">
+                <a href="/cart" class="nav-icon-btn"><svg width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg><span class="cart-badge badge" id="cart-count">0</span></a>
+                <div id="nav-auth-zone"></div>
+            </div>
+        </div>
+    </nav>
+    <div class="orders-page">
+        <div class="container">
+            <h1 class="section-title" style="margin-bottom:8px;">My <span>Orders</span></h1>
+            <p style="color:var(--text-muted);margin-bottom:28px;font-size:14px;">Track your recent orders and their
+                status</p>
+            <div id="orders-list">
+                <div class="spinner" style="margin:60px auto;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="toast-container" id="toast-container"></div>
+    <script src="/static/js/app.js"></script>
+    <script>
+        async function loadOrders() {
+            const token = localStorage.getItem('token');
+            if (!token) { window.location.href = '/login'; return; }
+            try {
+                const res = await fetch('/api/orders', { headers: { 'Authorization': 'Bearer ' + token } });
+                const orders = await res.json();
+                const el = document.getElementById('orders-list');
+                if (!orders.length) {
+                    el.innerHTML = `<div class="empty-state"><div style="font-size:48px;margin-bottom:12px;">📦</div><h3>No orders yet</h3><p style="margin-bottom:20px;">Start shopping to see your orders here</p><a href="/" class="btn btn-primary">Shop Now</a></div>`;
+                    return;
+                }
+                el.innerHTML = orders.map(o => {
+                    const date = new Date(o.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                    const itemsHtml = o.items.map(i =>
+                        `<div class="order-item-thumb"><img src="${i.product?.image_url || 'https://via.placeholder.com/60'}" alt="${i.product?.name}"><span>${i.product?.name || 'Product'}</span></div>`
+                    ).join('');
+                    return `<div class="order-card">
+        <div class="order-header">
+          <div><div class="order-id">Order #${o.id}</div><div class="order-date">${date}</div></div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="status-badge status-${o.status}">${o.status}</span>
+            ${o.is_paid ? '<span class="status-badge status-delivered" style="background:rgba(34,197,94,0.12);color:#22c55e;">Paid</span>' : '<span class="status-badge status-pending">Unpaid</span>'}
+          </div>
+        </div>
+        <div class="order-items-row">${itemsHtml}</div>
+        <div class="order-footer">
+          <span style="font-size:13px;color:var(--text-muted);">${o.items.length} item(s) · ${o.payment_method?.toUpperCase() || 'N/A'}</span>
+          <span class="order-total">₹${o.total.toLocaleString('en-IN')}</span>
+        </div>
+      </div>`;
+                }).join('');
+            } catch (e) {
+                document.getElementById('orders-list').innerHTML = '<div class="empty-state"><h3>Failed to load orders</h3></div>';
+            }
+        }
+        loadOrders();
+    </script>
+</body>
+
+</html>

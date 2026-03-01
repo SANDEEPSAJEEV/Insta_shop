@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product · InstaShop</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .product-detail {
+            padding: 40px 0;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 80px;
+        }
+
+        .main-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+        }
+
+        .product-category-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .price-big {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: var(--font-head);
+        }
+
+        .price-original {
+            font-size: 16px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .savings-pill {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .variant-section {
+            margin-bottom: 20px;
+        }
+
+        .variant-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .variant-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .variant-chip {
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .variant-chip:hover,
+        .variant-chip.selected {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(255, 56, 92, 0.08);
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .qty-stepper {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 44px;
+            background: var(--bg-glass);
+            border: none;
+            color: var(--text-primary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+        }
+
+        .qty-num {
+            width: 48px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-primary);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .action-row .btn {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .stock-info {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .stock-info .in-stock {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .tag-chip {
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            padding: 4px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .product-gallery {
+                position: static;
+            }
+
+            .product-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container" style="justify-content:space-between;">
+            <a href="/" class="logo">Insta<span>Shop</span></a>
+            <div class="nav-actions">
+                <a href="/cart" class="nav-icon-btn">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-badge badge" id="cart-count">0</span>
+                </a>
+                <div id="nav-auth-zone"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-detail">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a> / <span id="bread-cat">…</span> / <span id="bread-name">…</span>
+            </div>
+            <div class="product-layout">
+                <!-- GALLERY -->
+                <div class="product-gallery">
+                    <img class="main-img skeleton" id="main-product-img" src="" alt="">
+                </div>
+
+                <!-- INFO -->
+                <div class="product-info" id="product-info">
+                    <div class="skeleton" style="height:12px;width:80px;border-radius:4px;margin-bottom:8px;"></div>
+                    <div class="skeleton" style="height:32px;border-radius:8px;margin-bottom:16px;"></div>
+                    <div class="skeleton" style="height:40px;width:200px;border-radius:8px;margin-bottom:20px;"></div>
+                    <div class="skeleton" style="height:100px;border-radius:8px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="/static/js/app.js"></script>
+    <script>
+        const productId = {{ product_id }};
+        let selectedQty = 1;
+
+        async function loadProduct() {
+            try {
+                const res = await fetch(`/api/products/${productId}`);
+                if (!res.ok) throw new Error('Product not found');
+                const p = await res.json();
+
+                document.title = `${p.name} · InstaShop`;
+                document.getElementById('bread-cat').textContent = p.category;
+                document.getElementById('bread-name').textContent = p.name;
+
+                const img = document.getElementById('main-product-img');
+                img.src = p.image_url || 'https://via.placeholder.com/600x600?text=No+Image';
+                img.alt = p.name;
+                img.classList.remove('skeleton');
+
+                const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+                const savings = p.mrp - p.price;
+
+                let variantHtml = '';
+                if (p.variants) {
+                    if (p.variants.sizes) {
+                        variantHtml += `<div class="variant-section"><div class="variant-label">Size</div><div class="variant-chips">` +
+                            p.variants.sizes.map(s => `<div class="variant-chip" onclick="selectVariant(this,'size')">${s}</div>`).join('') +
+                            `</div></div>`;
+                    }
+                    if (p.variants.colors) {
+                        variantHtml += `<div class="variant-section"><div class="variant-label">Color</div><div class="variant-chips">` +
+                            p.variants.colors.map(c => `<div class="variant-chip" onclick="selectVariant(this,'color')">${c}</div>`).join('') +
+                            `</div></div>`;
+                    }
+                }
+
+                const tagsHtml = p.tags ? p.tags.split(',').map(t => `<span class="tag-chip">#${t.trim()}</span>`).join('') : '';
+
+                document.getElementById('product-info').innerHTML = `
+      <div class="product-category-tag">${p.category}</div>
+      <h1 class="product-title">${p.name}</h1>
+      <div class="price-section">
+        <span class="price-big">₹${p.price.toLocaleString('en-IN')}</span>
+        <span class="price-original">₹${p.mrp.toLocaleString('en-IN')}</span>
+        ${discount > 0 ? `<span class="savings-pill">${discount}% OFF · Save ₹${savings.toLocaleString('en-IN')}</span>` : ''}
+      </div>
+      <div class="stock-info">
+        ${p.stock > 0 ? `<span class="in-stock">✓ In Stock</span> (${p.stock} left)` : '<span style="color:#ef4444;font-weight:600;">✕ Out of Stock</span>'}
+      </div>
+      ${variantHtml}
+      <div class="qty-row">
+        <div class="qty-stepper">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input class="qty-num" type="number" id="qty-input" value="1" min="1" max="${p.stock}" readonly>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <span style="font-size:13px;color:var(--text-muted);">Max ${p.stock}</span>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-outline" onclick="addToCartAndNotify(${p.id}, '${p.name}', ${p.price})" ${p.stock === 0 ? 'disabled' : ''}>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Add to Cart
+        </button>
+        <button class="btn btn-primary" onclick="buyNow(${p.id}, '${p.name}', ${p.price})" ${p.stock === 0 ? 'disabled' : ''}>
+          Buy Now
+        </button>
+      </div>
+      <div class="product-desc">${p.description || ''}</div>
+      <div class="tags-row">${tagsHtml}</div>
+    `;
+            } catch (err) {
+                document.getElementById('product-info').innerHTML = `<div class="empty-state"><h3>Product not found</h3><a href="/" class="btn btn-primary" style="margin-top:16px;">Back to Shop</a></div>`;
+            }
+        }
+
+        function selectVariant(el, type) {
+            el.closest('.variant-chips').querySelectorAll('.variant-chip').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function changeQty(delta) {
+            const inp = document.getElementById('qty-input');
+            const max = parseInt(inp.max);
+            selectedQty = Math.max(1, Math.min(max, selectedQty + delta));
+            inp.value = selectedQty;
+        }
+
+        function addToCartAndNotify(id, name, price) {
+            addToCart({ id, name, price, qty: selectedQty });
+            showToast('success', `"${name}" added to cart!`);
+            document.getElementById('cart-count').textContent = getCart().reduce((s, i) => s + i.qty, 0);
+        }
+
+        function buyNow(id, name, price) {
+            addToCart({ id, name, price, qty: selectedQty });
+            window.location.href = '/cart';
+        }
+
+        loadProduct();
+    </script>
+</body>
+
+</html>

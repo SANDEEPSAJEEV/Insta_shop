@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+website/
+venv/
+.venv/
+*.db
+.env
+.git/
+.gitignore
+.dockerignore
+README.md
+LICENSE
+*.md
